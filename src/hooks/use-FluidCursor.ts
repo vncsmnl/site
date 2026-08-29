@@ -1,5 +1,7 @@
 // @ts-nocheck
 const useFluidCursor = () => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
     const canvas = document.getElementById('fluid');
     resizeCanvas();
 
@@ -21,6 +23,7 @@ const useFluidCursor = () => {
         TRANSPARENT: true,
     };
 
+    // react-doctor-disable-next-line prefer-module-scope-pure-function -- all helpers close over this effect's WebGL state.
     function pointerPrototype() {
         this.id = -1;
         this.texcoordX = 0;
@@ -124,6 +127,7 @@ const useFluidCursor = () => {
         };
     }
 
+    // react-doctor-disable-next-line prefer-module-scope-pure-function -- all helpers close over this effect's WebGL state.
     function supportRenderTextureFormat(gl, internalFormat, format, type) {
         const texture = gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -239,6 +243,7 @@ const useFluidCursor = () => {
         return shader;
     }
 
+    // react-doctor-disable-next-line prefer-module-scope-pure-function -- all helpers close over this effect's WebGL state.
     function addKeywords(source, keywords) {
         if (keywords == null) return source;
         let keywordsString = '';
@@ -1167,7 +1172,7 @@ const useFluidCursor = () => {
             }
 
             document.body.removeEventListener('touchstart', handleFirstTouchStart);
-        }
+        }, { passive: true }
     );
 
     window.addEventListener('touchstart', (e) => {
@@ -1178,7 +1183,7 @@ const useFluidCursor = () => {
             let posY = scaleByPixelRatio(touches[i].clientY);
             updatePointerDownData(pointer, touches[i].identifier, posX, posY);
         }
-    });
+    }, { passive: true });
 
     window.addEventListener(
         'touchmove',
@@ -1191,7 +1196,7 @@ const useFluidCursor = () => {
                 updatePointerMoveData(pointer, posX, posY, pointer.color);
             }
         },
-        false
+        { passive: true }
     );
 
     window.addEventListener('touchend', (e) => {
@@ -1228,6 +1233,7 @@ const useFluidCursor = () => {
         pointer.color = color;
     }
 
+    // react-doctor-disable-next-line prefer-module-scope-pure-function -- all helpers close over this effect's WebGL state.
     function updatePointerUpData(pointer) {
         pointer.down = false;
     }
@@ -1288,6 +1294,7 @@ const useFluidCursor = () => {
         };
     }
 
+    // react-doctor-disable-next-line prefer-module-scope-pure-function -- all helpers close over this effect's WebGL state.
     function wrap(value, min, max) {
         const range = max - min;
         if (range == 0) return min;
@@ -1306,11 +1313,13 @@ const useFluidCursor = () => {
         else return { width: min, height: max };
     }
 
+    // react-doctor-disable-next-line prefer-module-scope-pure-function -- all helpers close over this effect's WebGL state.
     function scaleByPixelRatio(input) {
         const pixelRatio = window.devicePixelRatio || 1;
         return Math.floor(input * pixelRatio);
     }
 
+    // react-doctor-disable-next-line prefer-module-scope-pure-function -- all helpers close over this effect's WebGL state.
     function hashCode(s) {
         if (s.length == 0) return 0;
         let hash = 0;

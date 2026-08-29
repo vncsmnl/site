@@ -2,7 +2,7 @@ import type { LanyardData } from 'react-use-lanyard';
 
 export type DiscordStatus = LanyardData['discord_status'];
 
-export const READABLE_DISCORD_STATUS: {
+const READABLE_DISCORD_STATUS: {
 	[S in DiscordStatus]: string;
 } = {
 	['dnd']: 'Do Not Disturb',

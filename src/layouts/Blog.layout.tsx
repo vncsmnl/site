@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { NextSeo } from 'next-seo';
 
 import { Navbar } from '~/components';
@@ -9,7 +10,7 @@ interface BlogLayoutProps {
 	seo?: Partial<ComponentProps<typeof NextSeo>>;
 }
 
-export function BlogLayout({ children, seo }: PropsWithChildren<BlogLayoutProps>): JSX.Element {
+export function BlogLayout({ children, seo }: PropsWithChildren<BlogLayoutProps>): ReactElement {
 	const seoProps = useSeoProps({
 		title: 'vncsmnl ─ blog',
 		...seo,

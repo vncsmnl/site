@@ -1,5 +1,5 @@
 import { useSound } from 'use-sound';
-import { usePersistantState } from '.';
+import { usePersistantState } from './state';
 
 type UseSoundReturn = ReturnType<typeof useSound>;
 

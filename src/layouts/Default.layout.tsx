@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import dynamic from 'next/dynamic';
 import { NextSeo } from 'next-seo';
 
@@ -19,7 +20,7 @@ export function DefaultLayout({
 	background: overrideBackground,
 	children,
 	seo: customSeo,
-}: DefaultLayoutProps): JSX.Element {
+}: DefaultLayoutProps): ReactElement {
 	const { animations: background } = usePersistantState().get();
 	const showBackground = overrideBackground ?? background;
 

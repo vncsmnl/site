@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { NextSeo } from 'next-seo';
 
 import { useSeoProps } from '~/lib';
@@ -8,7 +9,7 @@ interface DefaultLayoutProps extends WithChildren {
 	seo?: Partial<WithProps<typeof NextSeo>>;
 }
 
-export function ErrorLayout({ children, seo }: DefaultLayoutProps): JSX.Element {
+export function ErrorLayout({ children, seo }: DefaultLayoutProps): ReactElement {
 	const seoProps = useSeoProps({
 		title: 'vncsmnl ─ Whoops!',
 		...seo,
