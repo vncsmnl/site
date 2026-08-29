@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import dynamic from 'next/dynamic';
 import { Icon } from '@iconify/react';
 
@@ -44,7 +45,7 @@ const ACTIONS: Array<NavigationItem> = [
 	},
 ];
 
-export default function HomePage(): JSX.Element {
+export default function HomePage(): ReactElement {
 	const today = new Date();
 	const birthday = new Date('1998-01-07');
 	const isBirthday =
@@ -98,7 +99,7 @@ export default function HomePage(): JSX.Element {
 										opacity: [0, 1],
 									}}
 									className="w-full sm:w-auto"
-									key={index}
+									key={action.href}
 									transition={{
 										delay: 0.1 * (index + 2) + 0.5,
 									}}>

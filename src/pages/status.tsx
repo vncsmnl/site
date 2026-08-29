@@ -1,7 +1,8 @@
+import type { ReactElement } from 'react';
 import { Layout } from '~/layouts';
 import { Status } from '~/components';
 
-export default function StatusPage(): JSX.Element {
+export default function StatusPage(): ReactElement {
 	return (
 		<Layout.Default seo={{ title: 'vncsmnl ─ status' }}>
 			<div className="flex flex-grow min-h-screen pt-16 pb-12">

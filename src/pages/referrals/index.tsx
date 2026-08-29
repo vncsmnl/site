@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import splitbee from '@splitbee/web';
 import toast from 'react-hot-toast';
 import writeText from 'copy-to-clipboard';
@@ -39,7 +40,7 @@ export const getStaticProps: GetStaticProps<ReferralsProps> = async () => {
 	};
 };
 
-export default function ReferralsPage({ referrals }: ReferralsProps): JSX.Element {
+export default function ReferralsPage({ referrals }: ReferralsProps): ReactElement {
 	const { theme } = useTheme();
 	const prefersDarkColorScheme = useMedia('(prefers-color-scheme: dark)', false);
 
@@ -73,7 +74,7 @@ export default function ReferralsPage({ referrals }: ReferralsProps): JSX.Elemen
 						{referrals.map((referral, index) => (
 							<Animate
 								animation={{ y: [50, 0], opacity: [0, 1] }}
-								key={index}
+								key={referral.name}
 								transition={{
 									delay: 0.1 * index,
 								}}>

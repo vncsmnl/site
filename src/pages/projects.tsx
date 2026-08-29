@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { fetchProjects } from '~/lib/projects';
 import { Layout } from '~/layouts';
 import { Animate, List } from '~/components';
@@ -22,7 +23,7 @@ export const getStaticProps: GetStaticProps<ProjectProps> = async () => {
 	};
 };
 
-export default function ProjectsPage({ stringifiedProjects }: ProjectProps): JSX.Element {
+export default function ProjectsPage({ stringifiedProjects }: ProjectProps): ReactElement {
 	const projects = JSON.parse(stringifiedProjects) as Array<Project>;
 
 	return (
@@ -33,7 +34,7 @@ export default function ProjectsPage({ stringifiedProjects }: ProjectProps): JSX
 						{projects.map((project, index) => (
 							<Animate
 								animation={{ y: [50, 0], opacity: [0, 1] }}
-								key={index}
+								key={project.name}
 								transition={{
 									delay: 0.1 * index,
 								}}>

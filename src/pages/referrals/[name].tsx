@@ -40,9 +40,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
-	const { default: rawReferrals } = await import('~/data/referrals.json');
-	const referrals = rawReferrals as Referrals;
-
 	if (!params?.name) {
 		return {
 			redirect: {
@@ -51,6 +48,9 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 			},
 		};
 	}
+
+	const { default: rawReferrals } = await import('~/data/referrals.json');
+	const referrals = rawReferrals as Referrals;
 
 	const paramName = Array.isArray(params.name)
 		? params.name[0].toLowerCase()

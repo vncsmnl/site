@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import Image from 'next/image';
 import { MDXRemote } from 'next-mdx-remote';
 
@@ -43,7 +44,7 @@ export const getStaticProps: GetStaticProps<BlogPostProps, PathProps> = async ({
 	};
 };
 
-export default function BlogPost({ post }: BlogPostProps): JSX.Element {
+export default function BlogPost({ post }: BlogPostProps): ReactElement {
 	return (
 		<>
 			<Layout.Blog

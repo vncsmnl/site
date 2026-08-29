@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import NProgress from 'nprogress';
 import splitbee from '@splitbee/web';
 import { Analytics } from '@vercel/analytics/react';
@@ -11,6 +12,7 @@ import 'inter-ui/inter.css';
 import 'nprogress/nprogress.css';
 import 'katex/dist/katex.min.css';
 import 'windi.css';
+import '~/styles/reduced-motion.css';
 
 import { colors, useClick } from '~/lib';
 import { TrailingCursor } from '~/components';
@@ -25,7 +27,7 @@ NProgress.configure({
 
 // export { reportWebVitals } from 'next-axiom';
 
-export default function App({ Component, pageProps }: AppProps): JSX.Element {
+export default function App({ Component, pageProps }: AppProps): ReactElement {
 	const router = useRouter();
 	const [play] = useClick();
 
@@ -54,6 +56,7 @@ export default function App({ Component, pageProps }: AppProps): JSX.Element {
 					height: 0.25rem;
 					background-color: ${colors.primary[500]};
 				}
+
 			`}</style>
 		</ThemeProvider>
 	);

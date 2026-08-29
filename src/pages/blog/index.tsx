@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { Blog } from '~/components';
 import { getAllPostsFrontMatter } from '~/lib/post';
 import { Layout } from '~/layouts';
@@ -20,7 +21,7 @@ export const getStaticProps: GetStaticProps<BlogProps> = async () => {
 	};
 };
 
-export default function BlogPage({ serialisedFrontmatters }: BlogProps): JSX.Element {
+export default function BlogPage({ serialisedFrontmatters }: BlogProps): ReactElement {
 	const frontmatters = JSON.parse(serialisedFrontmatters) as Array<FrontMatter>;
 
 	if (frontmatters.length <= 0) return <Blog.Error routeBlog={false} />;
@@ -34,7 +35,7 @@ export default function BlogPage({ serialisedFrontmatters }: BlogProps): JSX.Ele
 					<Blog.Latest frontmatter={latestPost} />
 					<div className="mt-4 lg:mt-12 grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 sm:max-w-none">
 						{frontmatters.map((frontmatter, i) => (
-							<Blog.Post key={i} frontmatter={frontmatter} index={i} />
+							<Blog.Post key={frontmatter.slug} frontmatter={frontmatter} index={i} />
 						))}
 					</div>
 				</div>
