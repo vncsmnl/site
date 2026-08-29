@@ -7,7 +7,7 @@ interface XFigureProps {
 	src: string;
 }
 
-function XFigure({ alt, caption, src }: XFigureProps): ReactElement {
+export function XFigure({ alt, caption, src }: XFigureProps): ReactElement {
 	return (
 		<figure>
 			<Image

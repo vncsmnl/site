@@ -13,7 +13,7 @@ interface OutlineProps extends AnchorHTMLAttributes<HTMLAnchorElement>, WithClas
 	small?: boolean;
 }
 
-function Outline({
+export function Outline({
 	children,
 	className,
 	external = false,

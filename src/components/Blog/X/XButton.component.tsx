@@ -11,7 +11,7 @@ interface XButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 	label: string;
 }
 
-function XButton({ external, href, icon, label }: XButtonProps): ReactElement {
+export function XButton({ external, href, icon, label }: XButtonProps): ReactElement {
 	return (
 		<Button.Standard type={NavigationItemType.LINK} external={external} href={href} icon={icon}>
 			{label}

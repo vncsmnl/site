@@ -12,7 +12,7 @@ interface PostProps {
 	frontmatter: FrontMatter;
 }
 
-function _Post({ index, frontmatter }: PostProps): ReactElement {
+export function _Post({ index, frontmatter }: PostProps): ReactElement {
 	const ariaLabel = `Read blog post: ${frontmatter.title}`;
 	const href = `/blog/${frontmatter.slug}`;
 

@@ -10,7 +10,7 @@ interface IndicatorProps extends WithClassName {
 	pulse?: boolean;
 }
 
-function Indicator({
+export function Indicator({
 	className,
 	color = 'gray',
 	pulse = false,

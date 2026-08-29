@@ -6,6 +6,6 @@ import type { WithProps } from '~/types';
 
 interface IconProps extends WithProps<typeof IconifyIcon> {}
 
-function Icon({ className, ...rest }: IconProps): ReactElement {
+export function Icon({ className, ...rest }: IconProps): ReactElement {
 	return <IconifyIcon className={clsx('w-4 h-4 my-1', className)} {...rest} />;
 }

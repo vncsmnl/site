@@ -18,7 +18,7 @@ interface ItemProps extends WithChildren {
 	title: string;
 }
 
-function Item({
+export function Item({
 	actions,
 	children,
 	description,

@@ -26,7 +26,7 @@ interface Activity {
 	icon?: string | ReactNode;
 }
 
-function Widget(): ReactElement {
+export function Widget(): ReactElement {
 	const { color, loading, status } = useStatus();
 
 	if (loading) return <Loading />;

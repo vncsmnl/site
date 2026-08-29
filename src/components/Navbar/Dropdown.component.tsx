@@ -75,7 +75,7 @@ function MenuLink({ children, href, active, ...rest }: MenuLinkProps & { active:
 	);
 }
 
-function Dropdown({ children, items, position = 'top-left' }: StandardProps): ReactElement {
+export function Dropdown({ children, items, position = 'top-left' }: StandardProps): ReactElement {
 	return (
 		<Menu as="div" className="relative inline-block text-left">
 			{({ open }): ReactElement => (

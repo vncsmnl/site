@@ -8,7 +8,7 @@ interface DatePillProps extends WithClassName, WithChildren {
 	small?: boolean;
 }
 
-function DatePill({ children, className, small = false }: DatePillProps): ReactElement {
+export function DatePill({ children, className, small = false }: DatePillProps): ReactElement {
 	return (
 		<div
 			className={clsx(

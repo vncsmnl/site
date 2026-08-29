@@ -6,7 +6,7 @@ interface XStreamableProps {
 	title: string;
 }
 
-function XStreamable({ id, loop = false, title }: XStreamableProps): ReactElement {
+export function XStreamable({ id, loop = false, title }: XStreamableProps): ReactElement {
 	return (
 		<div className="relative w-full h-0 my-2 pb-[56.250%]">
 			<iframe

@@ -5,7 +5,7 @@ interface XFigureProps {
 	id?: string;
 }
 
-function XSandbox({ height = 32, id }: XFigureProps): ReactElement {
+export function XSandbox({ height = 32, id }: XFigureProps): ReactElement {
 	const src = id
 		? `https://codesandbox.io/embed/${id}?hidenavigation=1&theme=dark`
 		: 'https://codesandbox.io/embed/new?codemirror=1';

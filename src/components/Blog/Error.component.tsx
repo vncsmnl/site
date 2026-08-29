@@ -8,7 +8,7 @@ interface ErrorProps {
 	routeBlog?: boolean;
 }
 
-function Error({ routeBlog = true }: ErrorProps): ReactElement {
+export function Error({ routeBlog = true }: ErrorProps): ReactElement {
 	return (
 		<Layout.Error>
 			<div className="flex flex-grow min-h-full pt-16 pb-12">

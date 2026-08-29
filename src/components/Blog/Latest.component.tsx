@@ -10,7 +10,7 @@ interface LatestProps {
 	frontmatter: FrontMatter;
 }
 
-function Latest({ frontmatter }: LatestProps): ReactElement {
+export function Latest({ frontmatter }: LatestProps): ReactElement {
 	const ariaLabel = `Read blog post: ${frontmatter.title}`;
 	const href = `/blog/${frontmatter.slug}`;
 

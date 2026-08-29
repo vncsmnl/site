@@ -4,7 +4,7 @@ import { Disclosure } from '@headlessui/react';
 import { Button, Navbar } from '~/components';
 import { useNavigation } from '~/lib';
 
-function Standard(): ReactElement {
+export function Standard(): ReactElement {
 	const { menu, settings } = useNavigation();
 
 	return (
