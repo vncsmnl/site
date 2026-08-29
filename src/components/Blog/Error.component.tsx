@@ -1,13 +1,14 @@
+import type { ReactElement } from 'react';
 import { Icon } from '@iconify/react';
 import { Layout } from '~/layouts';
-import { Button } from '..';
+import * as Button from '~/components/Button';
 import { NavigationItemType } from '~/types';
 
 interface ErrorProps {
 	routeBlog?: boolean;
 }
 
-export function Error({ routeBlog = true }: ErrorProps): JSX.Element {
+function Error({ routeBlog = true }: ErrorProps): ReactElement {
 	return (
 		<Layout.Error>
 			<div className="flex flex-grow min-h-full pt-16 pb-12">

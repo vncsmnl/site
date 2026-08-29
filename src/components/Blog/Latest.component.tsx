@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -9,7 +10,7 @@ interface LatestProps {
 	frontmatter: FrontMatter;
 }
 
-export function Latest({ frontmatter }: LatestProps): JSX.Element {
+function Latest({ frontmatter }: LatestProps): ReactElement {
 	const ariaLabel = `Read blog post: ${frontmatter.title}`;
 	const href = `/blog/${frontmatter.slug}`;
 
@@ -26,6 +27,7 @@ export function Latest({ frontmatter }: LatestProps): JSX.Element {
 							className="absolute top-0 left-0 w-full h-full rounded-lg rounded-b-none lg:(rounded-l-lg rounded-r-none) object-cover select-none"
 							draggable={false}
 							fill
+							sizes="(max-width: 1024px) 100vw, 50vw"
 							src={frontmatter.banner}
 						/>
 					</div>

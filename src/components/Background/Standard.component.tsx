@@ -1,13 +1,13 @@
 import { Camera, Color, Geometry, Mesh, Program, Renderer } from 'ogl-typescript';
-import { log } from 'next-axiom';
 import { useEffectOnce } from 'react-use';
 import { useRef } from 'react';
+import type { ReactElement } from 'react';
 
 import { colors } from '~/lib';
 import VertexShader from './vertex.glsl';
 import FragmentShader from './fragment.glsl';
 
-export function Standard(): JSX.Element {
+export function Standard(): ReactElement {
 	const containerRef = useRef<HTMLDivElement | null>(null);
 
 	useEffectOnce(() => {
@@ -40,7 +40,7 @@ export function Standard(): JSX.Element {
 			handleReisze();
 		} catch (error) {
 			console.error(error);
-			log.error('Failed to initialize canvas', error);
+			console.error('Failed to initialize canvas', error);
 		}
 
 		const numParticles = 100;

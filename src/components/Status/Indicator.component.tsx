@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import clsx from 'clsx';
 
 import { colors } from '~/lib';
@@ -9,11 +10,11 @@ interface IndicatorProps extends WithClassName {
 	pulse?: boolean;
 }
 
-export function Indicator({
+function Indicator({
 	className,
 	color = 'gray',
 	pulse = false,
-}: IndicatorProps): JSX.Element {
+}: IndicatorProps): ReactElement {
 	return (
 		<span
 			className={clsx(

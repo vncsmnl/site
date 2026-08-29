@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import Image from 'next/image';
 
 interface XFigureProps {
@@ -6,7 +7,7 @@ interface XFigureProps {
 	src: string;
 }
 
-export function XFigure({ alt, caption, src }: XFigureProps): JSX.Element {
+function XFigure({ alt, caption, src }: XFigureProps): ReactElement {
 	return (
 		<figure>
 			<Image

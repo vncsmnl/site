@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import Image from 'next/image';
 import { Fragment } from 'react';
 import { Icon } from '@iconify/react';
@@ -25,7 +26,7 @@ interface Activity {
 	icon?: string | ReactNode;
 }
 
-export function Widget(): JSX.Element {
+function Widget(): ReactElement {
 	const { color, loading, status } = useStatus();
 
 	if (loading) return <Loading />;
@@ -99,7 +100,7 @@ export function Widget(): JSX.Element {
 		<div className="flex flex-col space-y-5 w-full max-w-sm mx-auto px-4 py-4 bg-white/50 dark:bg-gray-900/50 dark:border-gray-600 backdrop-filter backdrop-blur-sm border-2 border-gray-200 rounded-lg hover:shadow-lg default-transition">
 			{activities.map((activity, index) => {
 				return (
-					<Fragment key={index}>
+					<Fragment key={activity.title}>
 						<div className="inline-flex items-center">
 							{'icon' in activity.avatar ? (
 								<div className="max-w-md max-h-12 my-auto rounded pointer-events-none select-none ring-2 ring-gray-200 dark:ring-gray-500">

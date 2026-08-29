@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import clsx from 'clsx';
 
 import { LanyardAvatarType } from '~/types';
@@ -6,7 +7,7 @@ interface LoadingTypes {
 	type?: LanyardAvatarType;
 }
 
-export function Loading({ type }: LoadingTypes): JSX.Element {
+export function Loading({ type }: LoadingTypes): ReactElement {
 	return (
 		<div className="flex space-x-4 w-full max-w-sm mx-auto px-4 py-4 bg-white/50 dark:bg-gray-900/50 dark:border-gray-600 backdrop-filter backdrop-blur-sm border-2 border-gray-200 rounded-lg hover:shadow-lg default-transition motion-safe:animate-pulse">
 			<div

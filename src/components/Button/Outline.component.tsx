@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import clsx from 'clsx';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
@@ -12,7 +13,7 @@ interface OutlineProps extends AnchorHTMLAttributes<HTMLAnchorElement>, WithClas
 	small?: boolean;
 }
 
-export function Outline({
+function Outline({
 	children,
 	className,
 	external = false,
@@ -21,7 +22,7 @@ export function Outline({
 	onClick,
 	small = false,
 	...rest
-}: OutlineProps): JSX.Element {
+}: OutlineProps): ReactElement {
 	return (
 		<Link
 			href={href}

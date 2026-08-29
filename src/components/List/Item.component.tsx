@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import clsx from 'clsx';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
@@ -17,14 +18,14 @@ interface ItemProps extends WithChildren {
 	title: string;
 }
 
-export function Item({
+function Item({
 	actions,
 	children,
 	description,
 	icon,
 	iconColor,
 	title,
-}: ItemProps): JSX.Element {
+}: ItemProps): ReactElement {
 	return (
 		<li className="bg-gray-50 bg-opacity-75 dark:bg-gray-900 dark:bg-opacity-75 backdrop-filter backdrop-blur-sm border border-gray-100 dark:border-gray-500 rounded-lg transition ease-in-out duration-300">
 			<div className="flex flex-col sm:flex-row items-center justify-between px-4 py-4 sm:px-6">
@@ -63,7 +64,7 @@ export function Item({
 									return (
 										<Action
 											aria-label={action.label}
-											key={index}
+										key={`${action.type}-${action.label}`}
 											onClick={action.onClick}>
 											<span className="sr-only">{action.label}</span>
 											<Icon className="mt-1" icon={action.icon} />
@@ -76,7 +77,7 @@ export function Item({
 												as="a"
 												aria-label={action.label}
 												href={action.href}
-												key={index}
+														key={`${action.type}-${action.label}`}
 												onClick={action.onClick}
 												rel="noopener noreferrer"
 												target="_blank">
@@ -86,7 +87,7 @@ export function Item({
 										);
 
 									return (
-										<Link href={action.href} key={index} legacyBehavior passHref>
+										<Link href={action.href} key={`${action.type}-${action.label}`} legacyBehavior passHref>
 											<Action
 												as="a"
 												aria-label={action.label}

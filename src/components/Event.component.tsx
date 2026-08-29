@@ -1,5 +1,6 @@
 import { create as createConfetti } from 'canvas-confetti';
 import { useEffect, useRef } from 'react';
+import type { ReactElement } from 'react';
 
 import { EventType } from '~/types';
 
@@ -7,7 +8,7 @@ export interface EventProps {
 	event: EventType;
 }
 
-export function Event({ event }: EventProps): JSX.Element {
+export function Event({ event }: EventProps): ReactElement {
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
 	const confetti = createConfetti(canvasRef.current, {
@@ -17,7 +18,7 @@ export function Event({ event }: EventProps): JSX.Element {
 	useEffect(() => {
 		switch (event) {
 			case EventType.BIRTHDAY: {
-				setTimeout(() => {
+				const timeout = setTimeout(() => {
 					Promise.all([
 						// Left Edge
 						confetti({
@@ -37,6 +38,7 @@ export function Event({ event }: EventProps): JSX.Element {
 						}),
 					]);
 				}, 1000);
+				return () => clearTimeout(timeout);
 				break;
 			}
 			case EventType.CHRISTMAS: {
@@ -61,7 +63,7 @@ export function Event({ event }: EventProps): JSX.Element {
 				};
 
 				// Initial burst
-				setTimeout(() => {
+				const initialBurstTimeout = setTimeout(() => {
 					confetti({
 						particleCount: 50,
 						startVelocity: 0,
@@ -87,6 +89,7 @@ export function Event({ event }: EventProps): JSX.Element {
 				return () => {
 					clearInterval(interval);
 					clearTimeout(timeout);
+					clearTimeout(initialBurstTimeout);
 				};
 			}
 		}

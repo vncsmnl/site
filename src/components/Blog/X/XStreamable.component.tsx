@@ -1,10 +1,12 @@
+import type { ReactElement } from 'react';
+
 interface XStreamableProps {
 	id: string;
 	loop?: boolean;
 	title: string;
 }
 
-export function XStreamable({ id, loop = false, title }: XStreamableProps): JSX.Element {
+function XStreamable({ id, loop = false, title }: XStreamableProps): ReactElement {
 	return (
 		<div className="relative w-full h-0 my-2 pb-[56.250%]">
 			<iframe
@@ -13,6 +15,7 @@ export function XStreamable({ id, loop = false, title }: XStreamableProps): JSX.
 				frameBorder={0}
 				height="100%"
 				loading="lazy"
+				sandbox="allow-scripts"
 				src={`https://streamable.com/e/${id}?loop=${Number(loop)}`}
 				title={title}
 				width="100%"

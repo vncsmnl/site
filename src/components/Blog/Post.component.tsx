@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -11,7 +12,7 @@ interface PostProps {
 	frontmatter: FrontMatter;
 }
 
-export function _Post({ index, frontmatter }: PostProps): JSX.Element {
+function _Post({ index, frontmatter }: PostProps): ReactElement {
 	const ariaLabel = `Read blog post: ${frontmatter.title}`;
 	const href = `/blog/${frontmatter.slug}`;
 
@@ -29,6 +30,7 @@ export function _Post({ index, frontmatter }: PostProps): JSX.Element {
 							draggable={false}
 							fill
 							loading="lazy"
+							sizes="(max-width: 1024px) 100vw, 33vw"
 							src={frontmatter.banner}
 						/>
 					</div>

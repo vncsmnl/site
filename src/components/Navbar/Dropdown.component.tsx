@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import clsx from 'clsx';
 import { forwardRef, Fragment } from 'react';
 import { Icon } from '@iconify/react';
@@ -49,7 +50,7 @@ function MenuButtonIcon({
 	className,
 	icon,
 	direction: type = 'left',
-}: MenuButtonIconProps): JSX.Element {
+}: MenuButtonIconProps): ReactElement {
 	if (typeof icon !== 'string') return <>{icon}</>;
 
 	if (type === 'right')
@@ -63,7 +64,7 @@ function MenuButtonIcon({
  *
  * @see https://headlessui.dev/react/menu#integrating-with-next-js
  */
-function MenuLink({ children, href, active, ...rest }: MenuLinkProps & { active: boolean }): JSX.Element {
+function MenuLink({ children, href, active, ...rest }: MenuLinkProps & { active: boolean }): ReactElement {
 	return (
 		<StyledMenuItem
 			href={href}
@@ -74,10 +75,10 @@ function MenuLink({ children, href, active, ...rest }: MenuLinkProps & { active:
 	);
 }
 
-export function Dropdown({ children, items, position = 'top-left' }: StandardProps): JSX.Element {
+function Dropdown({ children, items, position = 'top-left' }: StandardProps): ReactElement {
 	return (
 		<Menu as="div" className="relative inline-block text-left">
-			{({ open }): JSX.Element => (
+			{({ open }): ReactElement => (
 				<>
 					<Menu.Button as={Fragment}>{children}</Menu.Button>
 
@@ -96,11 +97,11 @@ export function Dropdown({ children, items, position = 'top-left' }: StandardPro
 								position === 'top-left' && 'origin-top-left left-0',
 								position === 'top-right' && 'origin-top-right right-0',
 							)}>
-							{items.map((section, index) => (
-								<div className="py-2" key={index}>
-									{section.map((item, j) => (
-										<Menu.Item key={j}>
-											{({ active }): JSX.Element => {
+							{items.map((section) => (
+								<div className="py-2" key={section.map((item) => JSON.stringify(item)).join('-')}>
+									{section.map((item) => (
+										<Menu.Item key={JSON.stringify(item)}>
+											{({ active }): ReactElement => {
 												switch (item.type) {
 													case NavigationItemType.ACTION:
 														return (

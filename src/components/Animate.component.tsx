@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { animate } from 'motion';
 import { isCrawlerUserAgent } from 'is-web-crawler';
 import { useEffect, useRef } from 'react';
@@ -29,9 +30,9 @@ export function Animate<T extends ElementType>({
 	enabled = true,
 	transition,
 	...rest
-}: AnimateProps<T>): JSX.Element {
+}: AnimateProps<T>): ReactElement {
 	const { animations } = usePersistantState().get();
-	const prefersReducedMotion = useMedia('(prefers-reduced-motion)', true);
+	const prefersReducedMotion = useMedia('(prefers-reduced-motion: reduce)', true);
 
 	const ref = useRef<HTMLElement>(null);
 

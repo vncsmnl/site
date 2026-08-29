@@ -1,9 +1,10 @@
+import type { ReactElement } from 'react';
 import clsx from 'clsx';
 import { AnchorHTMLAttributes } from 'react';
 
 interface StandardPillProps extends AnchorHTMLAttributes<HTMLDivElement> {}
 
-export function Standard({ children, className, ...rest }: StandardPillProps): JSX.Element {
+function Standard({ children, className, ...rest }: StandardPillProps): ReactElement {
 	return (
 		<div
 			className={clsx(

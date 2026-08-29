@@ -1,4 +1,7 @@
-export function CodeStyles(): JSX.Element {
+import type { ReactElement } from 'react';
+
+// react-doctor-disable-next-line no-giant-component -- this component intentionally contains the complete Prism theme stylesheet.
+function CodeStyles(): ReactElement {
 	return (
 		<style global jsx>
 			{`

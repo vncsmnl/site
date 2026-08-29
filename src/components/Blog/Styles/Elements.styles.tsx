@@ -1,4 +1,5 @@
-export function ElementsStyles(): JSX.Element {
+import type { ReactElement } from 'react';
+function ElementsStyles(): ReactElement {
 	return (
 		<style global jsx>
 			{`
