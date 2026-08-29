@@ -50,7 +50,7 @@ A precisão mede quantas das previsões positivas realmente eram positivas.
 A fórmula é simples:
 
 $$
-Precisão = \frac{TP}{TP + FP}
+\text{Precisão} = \frac{TP}{TP + FP}
 $$
 
 Quanto maior a precisão, menor a quantidade de falsos positivos.
@@ -70,7 +70,7 @@ A pergunta que a precisão responde é:
 O recall olha para o problema pelo lado oposto.
 
 $$
-Recall = \frac{TP}{TP + FN}
+\text{Recall} = \frac{TP}{TP + FN}
 $$
 
 Aqui o foco não é evitar falsos positivos.
@@ -92,7 +92,7 @@ Um falso negativo pode gerar prejuízo, risco ou até perda de vidas.
 A fórmula da acurácia é:
 
 $$
-Acurácia = \frac{TP + TN}{TP + TN + FP + FN}
+\text{Acurácia} = \frac{TP + TN}{TP + TN + FP + FN}
 $$
 
 Ela mede a proporção total de previsões corretas.
@@ -109,7 +109,7 @@ Se um modelo simplesmente responder "negativo" para tudo, ele acertará 97 casos
 A acurácia será:
 
 $$
-97%
+97\%
 $$
 
 Só que ele falhou em encontrar todos os positivos.
@@ -123,7 +123,7 @@ Por isso acurácia sozinha raramente é suficiente.
 O F1-Score existe justamente para combinar as duas métricas anteriores.
 
 $$
-F1 = 2 \times \frac{Precisão \times Recall}{Precisão + Recall}
+\text{F1} = 2 \times \frac{\text{Precisão} \times \text{Recall}}{\text{Precisão} + \text{Recall}}
 $$
 
 Ele usa a média harmônica, penalizando situações onde uma métrica é muito alta e a outra muito baixa.
@@ -153,19 +153,19 @@ As métricas ficam:
 **Precisão**
 
 $$
-\frac{2}{2+0}=100%
+\frac{2}{2+0}=100\%
 $$
 
 **Recall**
 
 $$
-\frac{2}{2+1}=66,67%
+\frac{2}{2+1}=66,67\%
 $$
 
 **Acurácia**
 
 $$
-\frac{2+97}{100}=99%
+\frac{2+97}{100}=99\%
 $$
 
 **F1**
@@ -199,7 +199,7 @@ Ela foi proposta por Cohen e colaboradores em 2006 para medir quanto trabalho um
 A fórmula é:
 
 $$
-WSS@R = \frac{TP + TN}{N}
+\text{WSS@R} = \frac{TP + TN}{N}
 $$
 
 Onde:
@@ -235,10 +235,7 @@ A AWSS@R (Adapted Work Saved over Sampling) introduz um ajuste para compensar o 
 De forma simplificada:
 
 $$
-AWSS@R =
-\frac{TP + TN}{N}
-\times
-F(Class\ Imbalance)
+\text{AWSS@R} = \frac{TP + TN}{N} \times F(\text{Class Imbalance})
 $$
 
 Onde a função de ajuste considera o grau de desequilíbrio das classes.
