@@ -7,6 +7,12 @@
 	"author": "vncsmnl <me@vncsmnl.dev>",
 	"license": "MIT",
 	"packageManager": "pnpm@11.15.0",
+	"pnpm": {
+		"overrides": {
+			"eslint-import-resolver-typescript": ">=3.10.2",
+			"semver": ">=7.0.0"
+		}
+	},
 	"engines": {
 		"node": ">=24.0.0"
 	},
