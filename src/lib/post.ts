@@ -4,14 +4,48 @@ import { join } from 'path';
 import { readdirSync, readFileSync } from 'fs';
 import { serialize } from 'next-mdx-remote/serialize';
 
-import RemarkCodeTitles from 'remark-code-titles';
 import RemarkEmoji from 'remark-emoji';
 import RemarkPrism from 'remark-prism';
-import RemarkSlug from 'remark-slug';
+import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import rehypeSlug from 'rehype-slug';
 
 import type { FrontMatter, Post, RawFrontMatter } from '~/types';
+
+/**
+ * Remark plugin to support code title headers (e.g. ```js:filename) in MDX
+ */
+function remarkCodeTitles() {
+	return (tree: any) => {
+		function walk(node: any, parent: any, index: number) {
+			if (!node) return;
+			if (node.type === 'code' && node.lang && node.lang.includes(':')) {
+				const [language, ...titleParts] = node.lang.split(':');
+				const title = titleParts.join(':');
+				node.lang = language;
+				if (title && parent && Array.isArray(parent.children)) {
+					const titleNode = {
+						type: 'mdxJsxFlowElement',
+						name: 'div',
+						attributes: [
+							{ type: 'mdxJsxAttribute', name: 'className', value: 'remark-code-title' },
+						],
+						children: [{ type: 'text', value: title }],
+					};
+					parent.children.splice(index, 0, titleNode);
+					return;
+				}
+			}
+			if (node.children && Array.isArray(node.children)) {
+				for (let i = 0; i < node.children.length; i++) {
+					walk(node.children[i], node, i);
+				}
+			}
+		}
+		walk(tree, null, 0);
+	};
+}
 
 const BLOG_POSTS_DIR = join(process.cwd(), 'src', 'data', 'blog');
 
@@ -59,8 +93,8 @@ export async function getPost(slug: string): Promise<Post> {
 	const source = await serialize(content, {
 		scope: data,
 		mdxOptions: {
-			rehypePlugins: [rehypeKatex],
-			remarkPlugins: [RemarkCodeTitles, RemarkEmoji, RemarkPrism, RemarkSlug, remarkMath],
+			remarkPlugins: [remarkGfm, remarkMath, remarkCodeTitles, RemarkEmoji, RemarkPrism],
+			rehypePlugins: [rehypeKatex, rehypeSlug],
 		},
 	});
 

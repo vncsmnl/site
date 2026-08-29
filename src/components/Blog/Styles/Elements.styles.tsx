@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-function ElementsStyles(): ReactElement {
+export function ElementsStyles(): ReactElement {
 	return (
 		<style global jsx>
 			{`
@@ -74,12 +74,20 @@ function ElementsStyles(): ReactElement {
 					@apply bg-gray-200 dark:bg-gray-800 m-0 dark:text-white border-2 border-gray-100 dark:border-gray-500 rounded-lg rounded-t-none;
 				}
 
+				table {
+					@apply w-full my-6 text-left border-collapse border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden;
+				}
+
+				thead {
+					@apply bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700;
+				}
+
 				th {
-					@apply dark:text-white;
+					@apply px-4 py-3 font-semibold text-gray-900 dark:text-white text-sm tracking-wider border border-gray-200 dark:border-gray-700;
 				}
 
 				td {
-					@apply dark:text-gray-400;
+					@apply px-4 py-3 text-sm text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700;
 				}
 
 				ol li::before {
@@ -88,6 +96,14 @@ function ElementsStyles(): ReactElement {
 
 				.remark-code-title {
 					@apply light:bg-white px-4 py-2 text-gray-300 dark:text-white font-medium border-2 border-b-0 border-gray-100 dark:border-gray-500 rounded-lg rounded-b-none;
+				}
+
+				.katex-display {
+					@apply overflow-x-auto overflow-y-hidden py-3 my-4 text-gray-900 dark:text-gray-100;
+				}
+
+				.katex {
+					@apply text-gray-900 dark:text-gray-100;
 				}
 			`}
 		</style>

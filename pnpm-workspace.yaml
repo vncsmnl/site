@@ -1,15 +1,5 @@
 packages:
-  - "."
-
-minimumReleaseAge: 10080
-trustPolicy: no-downgrade
-
-allowBuilds:
-  esbuild: true
-  sharp: false
-  unrs-resolver: false
-
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
-  - unrs-resolver
+  - '.'
+overrides:
+  eslint-import-resolver-typescript: '>=3.10.2'
+  semver: '>=7.0.0'
