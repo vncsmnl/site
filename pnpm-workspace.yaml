@@ -3,3 +3,5 @@ packages:
 overrides:
   eslint-import-resolver-typescript: '>=3.10.2'
   semver: '>=7.0.0'
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
