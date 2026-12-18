@@ -1,6 +1,6 @@
 ---
 banner_alt: Longest Common Subsequence
-banner: https://images.unsplash.com/photo-1732046801426-f32529468176?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D
+banner: https://images.unsplash.com/photo-1604403428907-673e7f4cd341?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
 title_prefix: lcs
 title: O git diff é fácil. O LCS geral é NP-completo.
 description: A Subsequência Comum Mais Longa resolve o git diff em tempo quadrático com programação dinâmica. Troque duas strings por z strings e o problema vira NP-completo. Eu mostro a prova por redução a partir de CLIQUE.
@@ -306,10 +306,7 @@ def reduce_clique(n, edges, k):
 
 def lcs_bruteforce(strings, k):
     V = sorted(set(strings[0]))
-    return any(
-        all(is_subseq(list(w), s) for s in strings)
-        for w in combinations(V, k)
-    )
+    return any(all(is_subseq(list(w), s) for s in strings) for w in combinations(V, k))
 
 
 arestas = [(1, 2), (1, 3), (2, 3), (3, 4)]  # ab, ac, bc, cd
