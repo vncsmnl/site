@@ -102,7 +102,7 @@ export default function BlogPost({ post }: BlogPostProps): ReactElement {
 						</div>
 
 						<article className="max-w-prose prose prose-primary prose-lg text-gray-500 mx-auto">
-							{/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+							{ }
 							<MDXRemote {...post.source} components={Blog.X as any} />
 						</article>
 					</div>

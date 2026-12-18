@@ -1,6 +1,5 @@
 import type { ReactElement } from 'react';
 import NProgress from 'nprogress';
-import splitbee from '@splitbee/web';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { AppProps } from 'next/app';
@@ -25,8 +24,6 @@ NProgress.configure({
 	speed: 800,
 });
 
-// export { reportWebVitals } from 'next-axiom';
-
 export default function App({ Component, pageProps }: AppProps): ReactElement {
 	const router = useRouter();
 	const [play] = useClick();
@@ -38,11 +35,6 @@ export default function App({ Component, pageProps }: AppProps): ReactElement {
 		router.events.on('routeChangeStart', () => NProgress.start());
 		router.events.on('routeChangeComplete', () => NProgress.done());
 		router.events.on('routeChangeError', () => NProgress.done());
-
-		if (process.env.NODE_ENV === 'production')
-			splitbee.init({
-				disableCookie: true,
-			});
 	});
 
 	return (

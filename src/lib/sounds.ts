@@ -11,7 +11,7 @@ export function useClick(): UseSoundReturn | [() => void, null] {
 
 	if (!state.get().sound)
 		return [
-			// eslint-disable-next-line @typescript-eslint/no-empty-function
+			 
 			(): void => { },
 			null,
 		];

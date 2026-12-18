@@ -1,13 +1,16 @@
 import type { ReactElement } from 'react';
-import { NextSeo } from 'next-seo';
+import Head from 'next/head';
+import { generateNextSeo } from 'next-seo/pages';
+
+import type { NextSeoProps } from 'next-seo/pages';
 
 import { Navbar } from '~/components';
 import { useSeoProps } from '~/lib';
 
-import type { ComponentProps, PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 
 interface BlogLayoutProps {
-	seo?: Partial<ComponentProps<typeof NextSeo>>;
+	seo?: Partial<NextSeoProps>;
 }
 
 export function BlogLayout({ children, seo }: PropsWithChildren<BlogLayoutProps>): ReactElement {
@@ -18,7 +21,7 @@ export function BlogLayout({ children, seo }: PropsWithChildren<BlogLayoutProps>
 
 	return (
 		<>
-			<NextSeo {...seoProps} />
+			<Head>{generateNextSeo(seoProps as NextSeoProps)}</Head>
 			<Navbar.Standard />
 			<main className="flex flex-col justify-center sm:px-8">{children}</main>
 		</>

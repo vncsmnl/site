@@ -65,10 +65,8 @@ export default function HomePage(): ReactElement {
 				<div className="max-w-md sm:max-w-lg md:sm:max-w-2xl lg:sm:max-w-3xl w-full space-y-8 text-center">
 					<Animate
 						as="h1"
-						animation={{
-							opacity: [0, 1],
-							scale: [0.75, 1],
-						}}
+						enabled={false}
+						animation={{}}
 						className="text-gray-500 dark:text-white text-5xl sm:text-6xl md:text-6xl lg:text-8xl tracking-tight font-extrabold">
 						Hey <span className="inline-block origin-70 hover:(animate-wave)">👋</span>{' '}
 						I&apos;m Vinícius Manoel, <br className="hidden sm:block" />a{' '}

@@ -1,6 +1,9 @@
 import type { ReactElement } from 'react';
 import dynamic from 'next/dynamic';
-import { NextSeo } from 'next-seo';
+import Head from 'next/head';
+import { generateNextSeo } from 'next-seo/pages';
+
+import type { NextSeoProps } from 'next-seo/pages';
 
 import { Navbar } from '~/components';
 import { usePersistantState, useSeoProps } from '~/lib';
@@ -13,7 +16,7 @@ const Background = dynamic(() =>
 
 interface DefaultLayoutProps extends WithChildren {
 	background?: boolean;
-	seo?: Partial<WithProps<typeof NextSeo>>;
+	seo?: Partial<NextSeoProps>;
 }
 
 export function DefaultLayout({
@@ -28,7 +31,7 @@ export function DefaultLayout({
 
 	return (
 		<>
-			<NextSeo {...seo} />
+			<Head>{generateNextSeo(seo as NextSeoProps)}</Head>
 			<Navbar.Standard />
 			<main className="flex flex-col justify-center px-8">
 				{showBackground && <Background />}

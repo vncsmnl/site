@@ -1,4 +1,4 @@
-import splitbee from '@splitbee/web';
+import { track } from '@vercel/analytics';
 import { useEffect } from 'react';
 
 import type { GetStaticProps, GetStaticPaths } from 'next';
@@ -88,7 +88,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 export default function ReferralRedirectPage({ redirectUrl, referralName, code }: Props): null {
 	useEffect(() => {
 		// Track analytics
-		splitbee.track(referralName.toLowerCase(), {
+		track(referralName.toLowerCase(), {
 			code,
 			type: 'referral',
 			url: redirectUrl,

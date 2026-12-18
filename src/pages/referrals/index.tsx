@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import splitbee from '@splitbee/web';
+import { track } from '@vercel/analytics';
 import toast from 'react-hot-toast';
 import writeText from 'copy-to-clipboard';
 import { Icon } from '@iconify/react';
@@ -105,7 +105,7 @@ export default function ReferralsPage({ referrals }: ReferralsProps): ReactEleme
 											label: 'Referral Link',
 											href: referral.url,
 											onClick: () =>
-												splitbee.track(referral.name.toLowerCase(), {
+												track(referral.name.toLowerCase(), {
 													code: referral.code,
 													type: 'referral',
 													url: referral.url,

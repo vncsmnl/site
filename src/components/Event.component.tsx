@@ -11,11 +11,13 @@ export interface EventProps {
 export function Event({ event }: EventProps): ReactElement {
 	const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-	const confetti = createConfetti(canvasRef.current, {
-		resize: true,
-	});
-
 	useEffect(() => {
+		if (!canvasRef.current) return;
+
+		const confetti = createConfetti(canvasRef.current, {
+			resize: true,
+		});
+
 		switch (event) {
 			case EventType.BIRTHDAY: {
 				const timeout = setTimeout(() => {
@@ -93,7 +95,7 @@ export function Event({ event }: EventProps): ReactElement {
 				};
 			}
 		}
-	}, [confetti, event]);
+	}, [event]);
 
 	return <canvas className="fixed inset-0 z-20" ref={canvasRef} />;
 }
